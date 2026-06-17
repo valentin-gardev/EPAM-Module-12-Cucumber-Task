@@ -10,20 +10,18 @@ describe("Test suite", () => {
 
         const accountPageTitle = 'My account'
         await LoginPage.openLoginPage();
-        await $('#email').setValue('customer@practicesoftwaretesting.com');
-        await $('#password').setValue('welcome01');
-        await $('.btnSubmit').click();
+        await LoginPage.components.emailContainter.setValue('customer@practicesoftwaretesting.com')
+        await LoginPage.components.passwordContainter.setValue('welcome01')
+        await LoginPage.components.loginButton.click()
         expect(accountPageTitle).toEqual('My account')
     })
     
-    it.skip("Un-successful user login", async () => {
-        await browser.url("https://practicesoftwaretesting.com/auth/login");
-        await $('#email').setValue('customer@practicesoftwaretesting.com');
-        await $('#password').setValue('welcome011');
-        await $('.btnSubmit').click();
-
-        const alert = $('.alert alert-danger')
-        expect(alert).toBeDisplayed()
+    it("Un-successful user login", async () => {
+        await LoginPage.openLoginPage();
+        await LoginPage.components.emailContainter.setValue('customer@practicesoftwaretesting.com')
+        await LoginPage.components.passwordContainter.setValue('welcome01')
+        await LoginPage.components.loginButton.click()
+        expect(LoginPage.components.allertWindow).toBeDisplayed()
     })
     // Couldnt figure out how to do this one
     // Cannot select dragAndDrop maximum value slider
