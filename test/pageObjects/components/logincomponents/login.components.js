@@ -1,20 +1,20 @@
 
 class loginPageComponents {
     
-    get inputContainters() {
-        return $$('.mb-3')
+    get emailContainter() {
+        return $('.mb-3 [data-test="email"]')
     };
 
-    get emailContainter() {
-        return this.inputContainters[0]
+    get passwordContainter() {
+        return $('.mb-3 [data-test="password"]')
     };
 
-    get emailContainter() {
-        return this.inputContainters[1]
+    get loginButton() {
+        return $('.mb-3 [data-test="login-submit"]')
     };
-
-    get emailContainter() {
-        return this.inputContainters[2]
+    
+    get allertWindow() {
+        return $('.alert alert-danger')
     };
 };
 
