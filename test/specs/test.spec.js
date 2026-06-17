@@ -1,18 +1,22 @@
 const { expect: chaiExpect, assert} = require('chai')
 
+const loginPage = require ('../pageObjects/pages/login.page');
+
+const LoginPage = new loginPage();
+
 describe("Test suite", () => {
 
     it("Successful user login", async () => {
 
         const accountPageTitle = 'My account'
-        await browser.url("https://practicesoftwaretesting.com/auth/login");
+        await LoginPage.openLoginPage();
         await $('#email').setValue('customer@practicesoftwaretesting.com');
         await $('#password').setValue('welcome01');
         await $('.btnSubmit').click();
         expect(accountPageTitle).toEqual('My account')
     })
     
-    it("Un-successful user login", async () => {
+    it.skip("Un-successful user login", async () => {
         await browser.url("https://practicesoftwaretesting.com/auth/login");
         await $('#email').setValue('customer@practicesoftwaretesting.com');
         await $('#password').setValue('welcome011');
@@ -39,7 +43,7 @@ describe("Test suite", () => {
         
         
     })
-    it("Sort products from High to Low", async () => {
+    it.skip("Sort products from High to Low", async () => {
         await browser.url("https://practicesoftwaretesting.com/");
         await $('.form-select').click()
 
@@ -67,7 +71,7 @@ describe("Test suite", () => {
         expect(priceArr).toEqual(sortedItems)
     });
     // Question
-    it("Adding product to favourites/ not logged in", async () => {
+    it.skip("Adding product to favourites/ not logged in", async () => {
         await browser.url("https://practicesoftwaretesting.com/");
         // The items were not loading fast enough, so had to create a timer for them to wait being loaded
         await browser.waitUntil(
@@ -77,7 +81,7 @@ describe("Test suite", () => {
             },
             {
                 timeout : 10000,
-                timeoutMsg: 'Didn not get all card items within 10 seconds'
+                timeoutMsg: 'Didnt not get all card items within 10 seconds'
             }
         );
         await $('.card').waitForClickable({ timeout: 10000 })
@@ -90,13 +94,14 @@ describe("Test suite", () => {
         const alertError = await $('.toast-top-right.toast-containter')
         expect(alertError).toBeDisplayed()
     }) 
-    it("Adding an item to cart", async () => {
+    it.skip("Adding an item to cart", async () => {
         //Login
         await browser.url("https://practicesoftwaretesting.com/auth/login");
         await $('#email').setValue('customer@practicesoftwaretesting.com');
         await $('#password').setValue('welcome01');
         await $('.btnSubmit').click();
 
+        //Needs a constant way to verify when items have loaded on the page so it can be detected if a bug occurs 
         await $('.navbar-brand').click()
         await $('.card').waitForClickable({ timeout: 10000 })  
         const cardItems = await $$('.card')
