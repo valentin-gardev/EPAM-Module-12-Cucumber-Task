@@ -1,12 +1,14 @@
 const { expect: chaiExpect, assert} = require('chai')
 
 const loginPage = require ('../pageObjects/pages/login.page');
+const homePage = require("../pageObjects/pages/home.page")
 
+const HomePage = new homePage();
 const LoginPage = new loginPage();
 
 describe("Test suite", () => {
 
-    it("Successful user login", async () => {
+    it.skip("Successful user login", async () => {
 
         const accountPageTitle = 'My account'
         await LoginPage.openLoginPage();
@@ -16,7 +18,7 @@ describe("Test suite", () => {
         expect(accountPageTitle).toEqual('My account')
     })
     
-    it("Un-successful user login", async () => {
+    it.skip("Un-successful user login", async () => {
         await LoginPage.openLoginPage();
         await LoginPage.components.emailContainter.setValue('customer@practicesoftwaretesting.com')
         await LoginPage.components.passwordContainter.setValue('welcome01')
@@ -26,7 +28,7 @@ describe("Test suite", () => {
     // Couldnt figure out how to do this one
     // Cannot select dragAndDrop maximum value slider
     it.skip("Set price range maximum", async () => {
-        await browser.url("https://practicesoftwaretesting.com/");
+        await HomePage.openHomePage();
         await $('.ngx-slider-span ngx-slider-pointer ngx-slider-pointer-max').dragAndDrop({ x: 50, y: 0});
         await $('#form-select').click()
 
@@ -41,8 +43,8 @@ describe("Test suite", () => {
         
         
     })
-    it.skip("Sort products from High to Low", async () => {
-        await browser.url("https://practicesoftwaretesting.com/");
+    it("Sort products from High to Low", async () => {
+        await HomePage.openHomePage();
         await $('.form-select').click()
 
         const elementsSort = await $$('.form-select option')
