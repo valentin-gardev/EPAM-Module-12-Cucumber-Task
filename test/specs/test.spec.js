@@ -18,7 +18,7 @@ describe("Test suite", () => {
         expect(accountPageTitle).toEqual('My account')
     });
     
-    it.skip("Un-successful user login", async () => {
+    it("Un-successful user login", async () => {
         await loginPage.openLoginPage();
         await loginPage.components.emailContainter.setValue('customer@practicesoftwaretesting.com')
         await loginPage.components.passwordContainter.setValue('welcome01')
@@ -43,7 +43,7 @@ describe("Test suite", () => {
         
         
     })
-    it.skip("Sort products from High to Low", async () => {
+    it("Sort products from High to Low", async () => {
         await homePage.openHomePage();
         await $('.form-select').click()
 
@@ -71,7 +71,7 @@ describe("Test suite", () => {
         expect(priceArr).toEqual(sortedItems)
     });
     // Question
-    it.skip("Adding product to favourites/ not logged in", async () => {
+    it("Adding product to favourites/ not logged in", async () => {
         await browser.url("https://practicesoftwaretesting.com/");
         // The items were not loading fast enough, so had to create a timer for them to wait being loaded
         await browser.waitUntil(
@@ -94,7 +94,7 @@ describe("Test suite", () => {
         const alertError = await $('.toast-top-right.toast-containter')
         expect(alertError).toBeDisplayed()
     }) 
-    it.skip("Adding an item to cart", async () => {
+    it("Adding an item to cart", async () => {
         //Login
         await browser.url("https://practicesoftwaretesting.com/auth/login");
         await $('#email').setValue('customer@practicesoftwaretesting.com');

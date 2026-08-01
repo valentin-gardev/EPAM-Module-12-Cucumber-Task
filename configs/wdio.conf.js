@@ -1,3 +1,22 @@
+const { Reporter, ReportPortalService } = require('@reportportal/agent-js-webdriverio')
+const { ReportGenerator } = require('wdio-html-nice-reporter')
+const fs = require('fs')
+let reportAggregator
+
+const rpConfig = {
+  apiKey: 'module-4-WDIO_brFqxN5bTbeTdiXM5l7W6ICbXPdhFXaNL_n9BqOemOQ9g3vjXfPCrueidT6EnNqo', // Replace with your actual EPAM API key
+  endpoint: 'https://reportportal.epam.com/api/v2', 
+  project: 'valentin_gardev_personal', // Replace with your actual project name in lowercase
+  launch: 'E2E Regression Launch',
+  description: 'E2E WebdriverIO Tests execution',
+  attributes: [
+    { key: 'env', value: 'qa' },
+    { value: 'webdriverio' }
+  ],
+  attachPicturesToLogs: true // Ensures screenshots are auto-logged to ReportPortal
+};
+
+
 exports.config = {
     //
     // ====================
@@ -28,6 +47,12 @@ exports.config = {
     exclude: [
         // 'path/to/excluded/files'
     ],
+
+    afterTest: async function (test, context, { error, result, duration, passed, retries }) {
+  if (!passed) {
+    await browser.takeScreenshot(); // This is automatically captured and attached to ReportPortal
+  }
+},
     //
     // ============
     // Capabilities
@@ -104,7 +129,9 @@ exports.config = {
     // Services take over a specific job you don't want to take care of. They enhance
     // your test setup with almost no effort. Unlike plugins, they don't add new
     // commands. Instead, they hook themselves up into the test process.
-    // services: [],
+    services: [
+        [ReportPortalService, rpConfig]
+    ],
     //
     // Framework you want to run your specs with.
     // The following are supported: Mocha, Jasmine, and Cucumber
@@ -127,8 +154,64 @@ exports.config = {
     // Test reporter for stdout.
     // The only one supported by default is 'dot'
     // see also: https://webdriver.io/docs/dot-reporter
-    reporters: ['spec'],
+    reporters: [
+  ["spec",
+  {
+    symbols: {
+      passed: '[PASS]',
+      failed: '[FAIL]',
+    },
+  }], [
+    Reporter, rpConfig
+  ],
+  ["html-nice",{
+    outputDir: './reports/html-reports/',
+        filename: 'report.html',
+        reportTitle: 'Test Report Title',
+        linkScreenshots: true,
+        showInBrowser: true,
+        collapseTests: false,
+        useOnAfterCommandForScreenshot: false
+  }]
+],
+     onPrepare: async function (config, capabilities) {
+        const reportDir = './reports/html-reports/';
 
+        // Native cleanup: Safely force-delete the directory and its contents
+        if (fs.existsSync(reportDir)) {
+            fs.rmSync(reportDir, { recursive: true, force: true });
+        }
+        // Re-create the empty directory
+        fs.mkdirSync(reportDir, { recursive: true });
+
+        // Dynamically import the ES Module reporter
+        const { ReportGenerator } = await import('wdio-html-nice-reporter');
+
+        reportAggregator = new ReportGenerator({
+            outputDir: reportDir,
+            filename: 'master-report.html',
+            reportTitle: 'Test Report Title',
+            showInBrowser: true,
+            collapseTests: false,
+            useOnAfterCommandForScreenshot: false
+        });
+    },
+
+    // 2. Automatically capture screenshots on test failure & link them to the report
+    afterTest: async function (test, context, { error, result, duration, passed, retries }) {
+        if (error) {
+            const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+            const filepath = `./reports/html-reports/screenshots/error-${test.title.replace(/\s+/g, '_')}-${timestamp}.png`;
+            await browser.saveScreenshot(filepath);
+        }
+    },
+
+    // 3. Aggregate all separate runner files into the final master-report.html
+    onComplete: async function(exitCode, config, capabilities, results) {
+        if (reportAggregator) {
+            await reportAggregator.createReport();
+        }
+    },
     // Options to be passed to Mocha.
     // See the full list at http://mochajs.org/
     mochaOpts: {

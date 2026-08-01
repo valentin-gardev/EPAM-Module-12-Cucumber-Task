@@ -1,6 +1,6 @@
 const homePageComponents = require('../components/homepagecomponents/homePage.components')
 
-class homePage {
+class HomePage {
     constructor(){
         this.components = new homePageComponents();
     };
@@ -10,4 +10,4 @@ class homePage {
     };
 };
 
-module.exports = homePage
+module.exports = HomePage
