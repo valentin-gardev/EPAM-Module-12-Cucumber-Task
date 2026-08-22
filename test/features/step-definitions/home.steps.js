@@ -8,7 +8,7 @@ Given("I am on the PracticeSoftware platform home page", async () => {
   await homePage.openHomePage();
 });
 When("I sort the price from High to Low", async () => {
-  const firstItem = homePage.components.productContaintersPrice;
+  const firstItem = homePage.components.productContainersPrice;
   const firstItemOriginalPrice = await firstItem[0].getText();
 
   const selectDropdown = await homePage.components.sortProducts;
