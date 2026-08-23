@@ -11,7 +11,7 @@ Given("I am not logged in", async () => {
   await expect(signInHeader).toHaveText("Sign in", { trim: true });
 });
 When("I select a product", async () => {
-  const cardItems = await $$(".card");
+  const cardItems = homePage.components.productContainersPrice;
   await cardItems[0].waitForDisplayed();
   await cardItems[0].click();
 });

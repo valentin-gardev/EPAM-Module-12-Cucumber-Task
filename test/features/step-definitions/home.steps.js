@@ -8,15 +8,15 @@ Given("I am on the PracticeSoftware platform home page", async () => {
   await homePage.openHomePage();
 });
 When("I sort the price from High to Low", async () => {
-  const firstItem = await $('.container [data-test="product-price"]');
-  const firstItemOriginalPrice = await firstItem.getText();
+  const firstItem = homePage.components.productContainersPrice;
+  const firstItemOriginalPrice = await firstItem[0].getText();
 
-  const selectDropdown = await $(".form-select");
+  const selectDropdown = await homePage.components.sortProducts;
   await selectDropdown.selectByVisibleText("Price (High - Low)");
 
   await browser.waitUntil(
     async () => {
-      return (await firstItem.getText()) !== firstItemOriginalPrice;
+      return (await firstItem[0].getText()) !== firstItemOriginalPrice;
     },
     {
       timeout: 5000,
